@@ -74,8 +74,8 @@ GROUP BY u.alcaldia, u.colonia, t.anio, t.bimestre
 ORDER BY total DESC;
 ```
 
-**Resultado:** 4,651 grupos:
-![Consulta 2](./img/consumoalcbim.png)
+**Resultado:**:
+![Consulta 2](./img/comsumoalcbim.png)
 
 ## Consulta 3. Clima contra consumo por bimestre
  
