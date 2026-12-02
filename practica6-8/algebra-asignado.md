@@ -35,8 +35,8 @@ GROUP BY u.alcaldia
 ORDER BY consumo_total DESC;
 ```
  
-**Resultado (primeras 5 de 16 filas):**
-![Consulta 1](./img/consumoalc.png)
+**Resultado:**
+![Consulta 1](../img/consumoalc.png) 
 
 ## Consulta 2. Consumo por colonia y bimestre
  
@@ -75,7 +75,7 @@ ORDER BY total DESC;
 ```
 
 **Resultado:**:
-![Consulta 2](./img/comsumoalcbim.png)
+![Consulta 2](../img/comsumoalcbim.png)
 
 ## Consulta 3. Clima contra consumo por bimestre
  
@@ -132,5 +132,5 @@ JOIN ClimaBimestral c ON a.anio = c.anio AND a.bimestre = c.bimestre
 ORDER BY a.anio, a.bimestre;
 ```
 **Resultado:**
-![Consulta 3](./img/climbim.png)
+![Consulta 3](../img/climbim.png)
  
