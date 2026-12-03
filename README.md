@@ -1,3 +1,35 @@
+
+# Practice 6-8 container: normalization and relational algebra (EcoTrace)
+
+```bash
+docker compose up --abort-on-container-exit --exit-code-from runner
+```
+Requires Docker Desktop running. Use a fresh clone on the `practica6-8` branch (or `main` after the merge).
+
+**What you should see**, in this order, ending with exit code 0:
+
+1. `donantes | 11` and `recepciones | 12` rows, and `tabla_plana_retirada | t` (the flat table was migrated and dropped).
+2. Thirteen queries, each printed as its question, its relational algebra expression and its result: `01-seleccion.sql` to `13-division.sql`.
+3. The RelaX group regenerated from the database (`practica6-8/relax/grupo.txt`) and the line `== Done: all steps finished without errors`.
+
+To start from scratch (re-run the migrations): `docker compose down -v` and run the command again.
+Test credentials are in `.env.example` (sample values, not real); the container works without creating a `.env` file.
+
+## What is inside
+
+| Path | Purpose |
+|---|---|
+| `compose.yaml` | Service `db` (PostgreSQL 16, named volume, migrations run on first start) and service `runner` (runs the queries and the RelaX export) |
+| `practica6-8/migraciones/` | Numbered migrations: 001 flat populated table, 002 normalize by moving rows, 003 lossless-join check and drop of the flat table, 004 donors without deliveries |
+| `practica6-8/consultas/` | 13 queries covering σ, π, ∪, ∩, −, ×, natural/theta/outer join, γ and ÷; each file starts with its question and algebra |
+| `practica6-8/relax/exportar-grupo.sql` | Script that generates the RelaX group from the live database (10-30 rows per table, referential integrity kept) |
+| `practica6-8/scripts/run.sh` | Script executed by the `runner` service |
+
+Load `practica6-8/relax/grupo.txt` in the *Group Editor* tab of RelaX to run the algebra expressions.
+
+## Use of generative AI
+The team used a  AI assistant to help draft the migration scripts and some query files. 
+
 # EcoTrace E-Waste – Proyecto del Segundo Parcial
 
 **Alumno:** Sánchez Rodríguez Santiago  y Casasola Avalos Diana Valeria
