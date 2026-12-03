@@ -1,10 +1,8 @@
-# Practice 6-8 container. One command from a fresh clone:
-#   docker compose up --abort-on-container-exit --exit-code-from runner
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-3}
+      POSTGRES_USER: ${POSTGRES_USER:-ecotrace}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecotrace_demo}
       POSTGRES_DB: ${POSTGRES_DB:-ecotrace}
     ports:
