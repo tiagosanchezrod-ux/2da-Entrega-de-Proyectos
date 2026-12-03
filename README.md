@@ -4,9 +4,8 @@
 ```bash
 docker compose up --abort-on-container-exit --exit-code-from runner
 ```
-Requires Docker Desktop running. Use a fresh clone on the `practica6-8` branch (or `main` after the merge).
-
-**What you should see**, in this order, ending with exit code 0:
+Requires Docker Desktop running. 
+**What you should see**
 
 1. `donantes | 11` and `recepciones | 12` rows, and `tabla_plana_retirada | t` (the flat table was migrated and dropped).
 2. Thirteen queries, each printed as its question, its relational algebra expression and its result: `01-seleccion.sql` to `13-division.sql`.
@@ -28,7 +27,7 @@ Test credentials are in `.env.example` (sample values, not real); the container 
 Load `practica6-8/relax/grupo.txt` in the *Group Editor* tab of RelaX to run the algebra expressions.
 
 ## Use of generative AI
-The team used a  AI assistant to help draft the migration scripts and some query files. 
+The team used AI assistant to help draft the migration scripts and some query files. 
 
 # EcoTrace E-Waste – Proyecto del Segundo Parcial
 
