@@ -1,0 +1,38 @@
+# Practice 6-8 container. One command from a fresh clone:
+#   docker compose up --abort-on-container-exit --exit-code-from runner
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-3}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ecotrace_demo}
+      POSTGRES_DB: ${POSTGRES_DB:-ecotrace}
+    ports:
+      - "${DB_PORT:-5434}:5432"
+    volumes:
+      - ecotrace_p68_data:/var/lib/postgresql/data
+      - ./practica6-8/migraciones:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # -h 127.0.0.1 forces TCP: the temporary init server only listens on the socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${POSTGRES_USER:-ecotrace} -d ${POSTGRES_DB:-ecotrace}"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  runner:
+    image: postgres:16-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-ecotrace}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-ecotrace_demo}
+      PGDATABASE: ${POSTGRES_DB:-ecotrace}
+    volumes:
+      - ./practica6-8:/practica6-8
+    # tr removes Windows line endings (CRLF) if Git converted the script.
+    command: ["sh", "-c", "tr -d '\\r' < /practica6-8/scripts/run.sh > /tmp/run.sh && sh /tmp/run.sh"]
+
+volumes:
+  ecotrace_p68_data:

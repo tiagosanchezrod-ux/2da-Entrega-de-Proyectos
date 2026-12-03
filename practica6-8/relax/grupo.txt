@@ -1,0 +1,32 @@
+group: EcoTrace
+
+donantes = {
+  id_donante:number, tipo_donante:string, nombre_donante:string
+  1, 'DONANTE_EMPRESA', 'Banco Regional S.A.'
+  2, 'DONANTE_EMPRESA', 'Colegio Técnico del Norte'
+  3, 'DONANTE_PARTICULAR', 'Juanito Pérez Gómez'
+  4, 'DONANTE_PARTICULAR', 'Luis Hernández Ruiz'
+  5, 'DONANTE_PARTICULAR', 'María Fernanda López'
+  6, 'DONANTE_PARTICULAR', 'Santiago'
+  7, 'DONANTE_EMPRESA', 'Servicios Digitales S.A.'
+  8, 'DONANTE_EMPRESA', 'Farmacias del Centro S.A.'
+  9, 'DONANTE_PARTICULAR', 'Ana Torres Vega'
+  10, 'DONANTE_EMPRESA', 'Constructora Aurora S.A.'
+  11, 'DONANTE_PARTICULAR', 'Pedro Salinas'
+}
+
+recepciones = {
+  id_recepcion:number, folio:string, fecha_recepcion:date, id_donante:number, tipo_aparato:string, peso_kg:number, responsable_almacen:string, estado:string
+  1, 'REC-2026-088', '2026-10-10', 3, 'Laptops viejas y Celulares', 15.50, 'Ana Ramírez', 'Clasificado'
+  2, 'REC-2026-089', '2026-10-11', 7, 'Servidores de Rack', 320.00, 'Carlos Mendoza', 'En Desensamble'
+  3, 'REC-2026-090', '2026-10-14', 2, 'Computadoras de escritorio', 180.00, 'Ana Ramírez', 'Clasificado'
+  4, 'REC-2026-091', '2026-10-16', 5, 'Televisores LCD', 35.00, 'Pedro', 'En Desensamble'
+  5, 'REC-2026-092', '2026-10-18', 6, 'Telefono', 500.00, 'Pedro', 'En Desensamble'
+  6, 'REC-2026-093', '2026-10-21', 1, 'Cajeros automáticos', 410.00, 'Carlos Mendoza', 'Enviado'
+  7, 'REC-2026-094', '2026-10-23', 4, 'Consolas de videojuegos', 8.40, 'Ana Ramírez', 'Clasificado'
+  8, 'REC-2026-095', '2026-10-27', 7, 'Switches de red', 48.00, 'Carlos Mendoza', 'Clasificado'
+  9, 'REC-2026-097', '2026-11-03', 3, 'Impresoras', 22.30, 'Pedro', 'En Desensamble'
+  10, 'REC-2026-099', '2026-11-06', 2, 'Teclados y ratones', 12.00, 'Ana Ramírez', 'Enviado'
+  11, 'REC-2026-100', '2026-11-10', 1, 'Impresoras', 60.00, 'Carlos Mendoza', 'Clasificado'
+  12, 'REC-2026-101', '2026-11-12', 7, 'Monitores CRT', 120.00, 'Pedro', 'Enviado'
+}
