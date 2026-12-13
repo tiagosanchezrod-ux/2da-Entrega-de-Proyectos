@@ -9,13 +9,26 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-});
+const useSsl =
+  Boolean(process.env.DATABASE_URL) ||
+  process.env.DB_SSL === 'true' ||
+  (process.env.DB_HOST && process.env.DB_HOST.includes('neon.tech'));
+
+const poolConfig = process.env.DATABASE_URL
+  ? {
+      connectionString: process.env.DATABASE_URL,
+      ssl: useSsl ? { rejectUnauthorized: false } : false,
+    }
+  : {
+      host: process.env.DB_HOST,
+      port: Number(process.env.DB_PORT || 5432),
+      database: process.env.DB_NAME,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      ssl: useSsl ? { rejectUnauthorized: false } : false,
+    };
+
+const pool = new Pool(poolConfig);
 
 app.get('/api/recepciones', async (req, res) => {
   try {
@@ -28,10 +41,11 @@ app.get('/api/recepciones', async (req, res) => {
         d.nombre_donante,
         r.tipo_aparato,
         r.peso_kg,
-        r.responsable_almacen,
+        ra.nombre_responsable AS responsable_almacen,
         r.estado
       FROM recepciones r
       INNER JOIN donantes d ON r.id_donante = d.id_donante
+      INNER JOIN responsables_almacen ra ON r.id_responsable = ra.id_responsable
       ORDER BY r.id_recepcion DESC
     `);
     res.json(result.rows);
@@ -53,13 +67,22 @@ app.post('/api/recepciones', async (req, res) => {
     return res.status(400).json({ error: 'El peso debe ser mayor a 0 kg.' });
   }
 
+  const tipoDonanteLimpio = tipo_donante.trim();
+  const nombreDonanteLimpio = nombre_donante.trim();
+  const tipoAparatoLimpio = tipo_aparato.trim();
+  const responsableLimpio = responsable_almacen.trim();
+
+  if (!nombreDonanteLimpio || !tipoAparatoLimpio || !responsableLimpio) {
+    return res.status(400).json({ error: 'Los campos de texto no pueden estar vacíos.' });
+  }
+
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
 
     let donanteRes = await client.query(
       `SELECT id_donante FROM donantes WHERE tipo_donante = $1 AND nombre_donante = $2`,
-      [tipo_donante.trim(), nombre_donante.trim()]
+      [tipoDonanteLimpio, nombreDonanteLimpio]
     );
 
     let idDonante;
@@ -68,20 +91,43 @@ app.post('/api/recepciones', async (req, res) => {
     } else {
       const insertDonante = await client.query(
         `INSERT INTO donantes (tipo_donante, nombre_donante) VALUES ($1, $2) RETURNING id_donante`,
-        [tipo_donante.trim(), nombre_donante.trim()]
+        [tipoDonanteLimpio, nombreDonanteLimpio]
       );
       idDonante = insertDonante.rows[0].id_donante;
     }
 
-    const countRes = await client.query(`SELECT COUNT(*) AS total FROM recepciones`);
-    const siguienteNum = 90 + Number(countRes.rows[0].total);
+    let respRes = await client.query(
+      `SELECT id_responsable FROM responsables_almacen WHERE nombre_responsable = $1`,
+      [responsableLimpio]
+    );
+
+    let idResponsable;
+    if (respRes.rows.length > 0) {
+      idResponsable = respRes.rows[0].id_responsable;
+    } else {
+      const insertResp = await client.query(
+        `INSERT INTO responsables_almacen (nombre_responsable) VALUES ($1) RETURNING id_responsable`,
+        [responsableLimpio]
+      );
+      idResponsable = insertResp.rows[0].id_responsable;
+    }
+
+    const maxFolioRes = await client.query(`
+      SELECT COALESCE(
+        MAX(CAST(SUBSTRING(folio FROM '(\\d+)$') AS INTEGER)),
+        89
+      ) AS max_num
+      FROM recepciones
+      WHERE folio ~ '^REC-2026-\\d+$'
+    `);
+    const siguienteNum = Number(maxFolioRes.rows[0].max_num) + 1;
     const folio = `REC-2026-${String(siguienteNum).padStart(3, '0')}`;
 
     const insertRecepcion = await client.query(
-      `INSERT INTO recepciones (folio, id_donante, tipo_aparato, peso_kg, responsable_almacen, estado)
+      `INSERT INTO recepciones (folio, id_donante, tipo_aparato, peso_kg, id_responsable, estado)
        VALUES ($1, $2, $3, $4, $5, 'En Desensamble')
        RETURNING *`,
-      [folio, idDonante, tipo_aparato.trim(), pesoNum, responsable_almacen.trim()]
+      [folio, idDonante, tipoAparatoLimpio, pesoNum, idResponsable]
     );
 
     await client.query('COMMIT');
@@ -90,8 +136,9 @@ app.post('/api/recepciones', async (req, res) => {
       mensaje: 'Recepción registrada en PostgreSQL.',
       recepcion: {
         ...insertRecepcion.rows[0],
-        tipo_donante: tipo_donante.trim(),
-        nombre_donante: nombre_donante.trim(),
+        tipo_donante: tipoDonanteLimpio,
+        nombre_donante: nombreDonanteLimpio,
+        responsable_almacen: responsableLimpio,
       },
     });
   } catch (err) {
