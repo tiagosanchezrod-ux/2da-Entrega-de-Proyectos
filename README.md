@@ -1,6 +1,7 @@
 # EcoTrace E-Waste – Proyecto del Segundo Parcial
 
 **Alumno:** Sánchez Rodríguez Santiago  y Casasola Avalos Diana Valeria
+**LINK DE PROYECTO** https://tiagosanchezrod-ux.github.io/2da-Entrega-de-Proyectos/frontend/
 
 ---
 
