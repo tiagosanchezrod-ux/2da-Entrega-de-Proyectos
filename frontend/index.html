@@ -14,7 +14,7 @@
         </div>
         <div class="flex gap-4">
             <span><strong>Profesor:</strong> Gabriel Hurtado Avilés</span>
-            <span><strong>Alumnos:</strong> Sánchez Rodriguez Santiago Cassasola Avalos Diana Valeria</span>
+            <span><strong>Alumnos:</strong> Sánchez Rodriguez Santiago Casasola Avalos Diana Valeria</span>
         </div>
     </div>
 
@@ -118,7 +118,7 @@
     </main>
 
     <script>
-        const API_URL = 'http://localhost:3000/api/recepciones';
+        const API_URL = 'https://ecotrace-backend-rec9.onrender.com/api/recepciones';
         const form = document.getElementById('form-recepcion');
         const estadoForm = document.getElementById('estado-form');
         const tbody = document.getElementById('tabla-recepciones');
@@ -203,6 +203,7 @@
         });
 
         cargarRecepciones();
+        setInterval(cargarRecepciones, 4000);
     </script>
 </body>
 </html>
