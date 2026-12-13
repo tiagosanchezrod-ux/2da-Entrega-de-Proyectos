@@ -6,19 +6,19 @@
     <title>Centro E-Waste</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans">
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col">
 
     <div class="bg-slate-950 text-slate-400 text-xs py-2 px-6 border-b border-slate-800 flex justify-between items-center flex-wrap gap-2">
         <div>
             <span class="text-emerald-400 font-semibold">ESCOM IPN</span> • Base de Datos (Grupo 3CV2)
         </div>
-        <div class="flex gap-4">
+        <div class="flex gap-4 flex-wrap">
             <span><strong>Profesor:</strong> Gabriel Hurtado Avilés</span>
             <span><strong>Alumnos:</strong> Sánchez Rodriguez Santiago Casasola Avalos Diana Valeria</span>
         </div>
     </div>
 
-    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+    <header class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex justify-between items-center sticky top-0 z-50 gap-4">
         <div class="flex items-center gap-3">
             <div class="bg-emerald-500 text-slate-950 font-bold p-2 rounded-lg text-xl">♻️</div>
             <div>
@@ -28,24 +28,34 @@
         </div>
 
         <nav class="hidden md:flex gap-1 bg-slate-900 p-1 rounded-xl border border-slate-700/50">
-            <button class="px-4 py-2 rounded-lg text-sm font-medium bg-emerald-600 text-white shadow-sm cursor-default">
+            <button type="button" data-tab="recepcion" onclick="cambiarPestana('recepcion')" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium bg-emerald-600 text-white shadow-sm transition cursor-pointer">
                 1. Recepción & Donantes
             </button>
-            <button onclick="alert('Módulo en desarrollo para la siguiente entrega.')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-400 cursor-not-allowed transition" title="Módulo en desarrollo">
+            <button type="button" data-tab="desensamble" onclick="cambiarPestana('desensamble')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
                 2. Desensamble
             </button>
-            <button onclick="alert('Módulo en desarrollo para la siguiente entrega.')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-400 cursor-not-allowed transition" title="Módulo en desarrollo">
+            <button type="button" data-tab="envios" onclick="cambiarPestana('envios')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
                 3. Envíos
             </button>
-            <button onclick="alert('Módulo en desarrollo para la siguiente entrega.')" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-400 cursor-not-allowed transition" title="Módulo en desarrollo">
+            <button type="button" data-tab="reportes" onclick="cambiarPestana('reportes')" class="tab-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800 transition cursor-pointer">
                 4. Certificados y Reportes
             </button>
         </nav>
+
+        <div class="md:hidden">
+            <select id="selector-pestana-movil" onchange="cambiarPestana(this.value)" aria-label="Seleccionar módulo" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-xs text-slate-200 focus:border-emerald-500 focus:outline-none">
+                <option value="recepcion">1. Recepción & Donantes</option>
+                <option value="desensamble">2. Desensamble</option>
+                <option value="envios">3. Envíos</option>
+                <option value="reportes">4. Certificados y Reportes</option>
+            </select>
+        </div>
     </header>
 
-    <main class="max-w-7xl mx-auto p-6">
-        <section class="space-y-6">
-            <div class="flex justify-between items-center">
+    <main class="max-w-7xl w-full mx-auto p-6 flex-1">
+        <!-- SECCIÓN 1: RECEPCIÓN & DONANTES (MÓDULO OPERATIVO ACTIVO) -->
+        <section id="panel-recepcion" class="tab-panel space-y-6">
+            <div class="flex justify-between items-center flex-wrap gap-3">
                 <div>
                     <h2 class="text-2xl font-bold text-white">Recepción de Cargas E-Waste</h2>
                     <p class="text-slate-400 text-sm">Registro de donantes particulares, corporativos y pesaje inicial en báscula.</p>
@@ -115,9 +125,157 @@
                 </div>
             </div>
         </section>
+
+        <!-- SECCIÓN 2: DESENSAMBLE (INFORMATIVA) -->
+        <section id="panel-desensamble" class="tab-panel hidden space-y-6">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">2. Desensamble de Equipos</h2>
+                    <p class="text-slate-400 text-sm">Descripción operativa del desarmado controlado y separación de materiales recuperables.</p>
+                </div>
+                <span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold">
+                    Información del Proceso • Siguiente Entrega
+                </span>
+            </div>
+
+            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-xl space-y-5">
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    En el apartado de <strong class="text-white">Desensamble</strong> se realiza el desarmado seguro de los residuos electrónicos que ingresaron en estado <span class="text-amber-400 font-medium">En Desensamble</span> desde la recepción en báscula. Su propósito es separar los componentes aprovechables y aislar las piezas sensibles antes de su traslado o tratamiento final.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">1. Inspección y Apertura</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Se revisa el estado físico del aparato para detectar carcasas dañadas, baterías infladas o componentes reutilizables antes de abrirlo.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">2. Clasificación por Fracción</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Los materiales se separan por tipo: tarjetas electrónicas (PCB), metales, plásticos, cableado, fuentes de poder y pantallas.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">3. Manejo de Elementos Críticos</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Se retiran con precaución baterías, capacitores o piezas con sustancias reguladas para evitar derrames, cortos o riesgos al operador.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">4. Preparación para Valorización</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Cada fracción separada queda lista para agruparse en lotes y pasar al control de envíos o disposición autorizada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ENVÍOS (INFORMATIVA) -->
+        <section id="panel-envios" class="tab-panel hidden space-y-6">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">3. Envíos y Logística</h2>
+                    <p class="text-slate-400 text-sm">Flujo informativo del traslado de materiales hacia plantas recicladoras y centros de acopio.</p>
+                </div>
+                <span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold">
+                    Información del Proceso • Siguiente Entrega
+                </span>
+            </div>
+
+            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-xl space-y-5">
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    El módulo de <strong class="text-white">Envíos</strong> describe cómo se organizan y despachan las cargas ya clasificadas o desensambladas desde el almacén hacia destinos autorizados de reciclaje o tratamiento especializado, manteniendo la trazabilidad vinculada a los folios de origen.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">Consolidación de Lotes</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Se reúnen los materiales por categoría y se verifica el peso neto a despachar para formar embarques ordenados.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">Programación de Ruta</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Se define el destino receptor, la unidad de transporte asignada, la fecha de salida y el responsable del traslado.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">Seguimiento de Entrega</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Se da seguimiento al recorrido hasta confirmar la entrega efectiva en la planta recicladora o centro autorizado.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: CERTIFICADOS Y REPORTES (INFORMATIVA) -->
+        <section id="panel-reportes" class="tab-panel hidden space-y-6">
+            <div class="flex justify-between items-center flex-wrap gap-3">
+                <div>
+                    <h2 class="text-2xl font-bold text-white">4. Certificados y Reportes</h2>
+                    <p class="text-slate-400 text-sm">Respaldo documental, métricas de trazabilidad y reportes de manejo de residuos electrónicos.</p>
+                </div>
+                <span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3 py-1 rounded-full text-xs font-semibold">
+                    Información del Proceso • Siguiente Entrega
+                </span>
+            </div>
+
+            <div class="bg-slate-800/80 p-6 rounded-2xl border border-slate-700 shadow-xl space-y-5">
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    En <strong class="text-white">Certificados y Reportes</strong> se concentra el enfoque documental y de auditoría del sistema: la emisión de constancias para donantes y la generación de resúmenes operativos a partir de los registros de recepción, desensamble y envío.
+                </p>
+
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">Constancias y Certificados</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Permiten respaldar ante empresas corporativas o ciudadanos la entrega formal de sus equipos mediante el folio asignado, fecha, peso y tipo de residuo.
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/70">
+                        <h3 class="font-semibold text-emerald-400 text-sm mb-1.5">Reportes y Auditoría</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Facilitan consultar totales acumulados en kilogramos, distribución por tipo de donante o aparato y el estado general de las cargas para revisión.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <script>
+        function cambiarPestana(nombrePestana) {
+            const paneles = document.querySelectorAll('.tab-panel');
+            paneles.forEach(panel => {
+                panel.classList.add('hidden');
+            });
+
+            const panelActivo = document.getElementById(`panel-${nombrePestana}`);
+            if (panelActivo) {
+                panelActivo.classList.remove('hidden');
+            }
+
+            const botones = document.querySelectorAll('.tab-btn');
+            botones.forEach(btn => {
+                const esActiva = btn.dataset.tab === nombrePestana;
+                btn.classList.toggle('bg-emerald-600', esActiva);
+                btn.classList.toggle('text-white', esActiva);
+                btn.classList.toggle('shadow-sm', esActiva);
+                btn.classList.toggle('text-slate-300', !esActiva);
+                btn.classList.toggle('hover:text-white', !esActiva);
+                btn.classList.toggle('hover:bg-slate-800', !esActiva);
+            });
+
+            const selectorMovil = document.getElementById('selector-pestana-movil');
+            if (selectorMovil && selectorMovil.value !== nombrePestana) {
+                selectorMovil.value = nombrePestana;
+            }
+        }
+
         const API_URL = 'https://ecotrace-backend-rec9.onrender.com/api/recepciones';
         const form = document.getElementById('form-recepcion');
         const estadoForm = document.getElementById('estado-form');
